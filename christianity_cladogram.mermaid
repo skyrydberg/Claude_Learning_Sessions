@@ -1,13 +1,29 @@
 flowchart TD
-    A["Early Christianity<br/>(1st century)"]
+    A0["Ante-Nicene Christianity<br/>(1st-3rd c.)<br/>Gnostics, Marcionites,<br/>Montanists, proto-orthodoxy"]
+    A0 --> A["Nicene Christianity<br/>(Council of Nicaea, 325 CE)<br/>Arian controversy settled"]
 
-    A --> B["Church of the East<br/>(Nestorian, 431 CE)"]
-    A --> C["Oriental Orthodoxy<br/>(Miaphysite, 451 CE)"]
+    A --> B["Church of the East<br/>('Nestorian', Council of Ephesus 431 CE)"]
+    A --> C["Oriental Orthodoxy<br/>(Miaphysite, Council of Chalcedon 451 CE)"]
     A --> D["Chalcedonian Christianity<br/>(451 CE)"]
 
-    C --> C1["Coptic Orthodox"]
-    C --> C2["Armenian Apostolic"]
-    C --> C3["Syriac / Ethiopian / Eritrean Orthodox"]
+    B --> B1["Assyrian Church of the East<br/>(not in communion with Rome;<br/>1994 Common Christological<br/>Declaration w/ Rome)"]
+    B --> B3["Saint Thomas Christians<br/>(Kerala, India — Syriac liturgy,<br/>Church of the East roots)"]
+    B --> B2["Chaldean Catholic Church<br/>(reunited w/ Rome, 16th-19th c.;<br/>East Syriac rite)"]
+
+    B3 --> B31["Coonan Cross Oath, 1653<br/>(rejected Portuguese/Rome authority)"]
+    B3 --> B32["Syro-Malabar Catholic Church<br/>(stayed/returned to Rome;<br/>East Syriac rite)"]
+
+    B31 --> B311["Malankara Orthodox Syrian Church<br/>(aligned w/ Syriac Orthodox,<br/>i.e. jumped to Oriental Orthodoxy)"]
+    B31 --> B312["Malankara Syrian Catholic Church<br/>(19th c. reunion w/ Rome;<br/>West Syriac rite)"]
+    B311 --> B3111["Jacobite Syrian Christian Church<br/>(split over Antioch's authority)"]
+    B311 --> B3112["Mar Thoma Syrian Church<br/>(19th c., Anglican-influenced reform)"]
+
+    C --> C1["Coptic Orthodox Church<br/>(Egypt; Pope of Alexandria)"]
+    C --> C2["Syriac Orthodox Church<br/>(Antioch-descended; W. Syriac liturgy)"]
+    C --> C3["Armenian Apostolic Church<br/>(independent synod, 506 CE)"]
+    C --> C4["Ethiopian Orthodox<br/>Tewahedo Church<br/>(via Alexandria, 4th c.)"]
+
+    C4 --> C41["Eritrean Orthodox<br/>Tewahedo Church<br/>(split 1993, w/ independence)"]
 
     D --> E["Eastern Orthodox Church<br/>(Great Schism, 1054)"]
     D --> F["Roman Catholic Church<br/>(Great Schism, 1054)"]
@@ -47,6 +63,6 @@ flowchart TD
     N --> N3["Jehovah's Witnesses<br/>(1870s)"]
     N --> N4["Seventh-day Adventist"]
 
-    style A fill:#f4e4c1,stroke:#999
-    style D fill:#e8d4b8,stroke:#333
-    style G fill:#e8d4b8,stroke:#333
+    style A fill:#e8d4b8,stroke:#333,color:#000000
+    style D fill:#e8d4b8,stroke:#333,color:#000000
+    style G fill:#e8d4b8,stroke:#3313,color:#000000
