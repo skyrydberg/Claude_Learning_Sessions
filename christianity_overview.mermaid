@@ -1,68 +1,78 @@
 flowchart TD
-    A0["Ante-Nicene Christianity<br/>(1st-3rd c.)<br/>Gnostics, Marcionites,<br/>Montanists, proto-orthodoxy"]
-    A0 --> A["Nicene Christianity<br/>(Council of Nicaea, 325 CE)<br/>Arian controversy settled"]
+    A["Nicene Christianity<br/>Nicaea, Asia Minor<br/>325"]
 
-    A --> B["Church of the East<br/>('Nestorian', Council of Ephesus 431 CE)"]
-    A --> C["Oriental Orthodoxy<br/>(Miaphysite, Council of Chalcedon 451 CE)"]
-    A --> D["Chalcedonian Christianity<br/>(451 CE)"]
+    A --> B["Church of the East<br/>Persia / Mesopotamia<br/>431"]
+    A --> C["Oriental Orthodoxy<br/>Alexandria, Egypt<br/>451"]
+    A --> D["Chalcedonian Christianity<br/>Constantinople<br/>451"]
 
-    B --> B1["Assyrian Church of the East<br/>(not in communion with Rome;<br/>1994 Common Christological<br/>Declaration w/ Rome)"]
-    B --> B3["Saint Thomas Christians<br/>(Kerala, India — Syriac liturgy,<br/>Church of the East roots)"]
-    B --> B2["Chaldean Catholic Church<br/>(reunited w/ Rome, 16th-19th c.;<br/>East Syriac rite)"]
+    subgraph SG_B [" "]
+        B1["Chaldean Catholic Church<br/>Mesopotamia<br/>1552"]
+        B2["Syro-Malabar Catholic<br/>Kerala, India<br/>1599"]
+        B3["Malankara Orthodox Syrian<br/>Kerala, India<br/>1653"]
+    end
+    B --> B1
+    B --> B2
+    B --> B3
 
-    B3 --> B31["Coonan Cross Oath, 1653<br/>(rejected Portuguese/Rome authority)"]
-    B3 --> B32["Syro-Malabar Catholic Church<br/>(stayed/returned to Rome;<br/>East Syriac rite)"]
+    subgraph SG_C [" "]
+        C1["Coptic / Syriac / Armenian<br/>Orthodox<br/>Egypt, Syria, Armenia<br/>451 / 506"]
+        C4["Ethiopian Orthodox Tewahedo<br/>Ethiopia<br/>451"]
+        C5["Eastern Catholic<br/>(Oriental-rite family)<br/>Egypt / Middle East<br/>18th–19th c."]
+    end
+    C --> C1
+    C --> C4
+    C --> C5
 
-    B31 --> B311["Malankara Orthodox Syrian Church<br/>(aligned w/ Syriac Orthodox,<br/>i.e. jumped to Oriental Orthodoxy)"]
-    B31 --> B312["Malankara Syrian Catholic Church<br/>(19th c. reunion w/ Rome;<br/>West Syriac rite)"]
-    B311 --> B3111["Jacobite Syrian Christian Church<br/>(split over Antioch's authority)"]
-    B311 --> B3112["Mar Thoma Syrian Church<br/>(19th c., Anglican-influenced reform)"]
+    D --> E["Eastern Orthodox<br/>Constantinople<br/>1054"]
+    D --> F["Roman Catholic<br/>Rome<br/>1054"]
 
-    C --> C1["Coptic Orthodox Church<br/>(Egypt; Pope of Alexandria)"]
-    C --> C2["Syriac Orthodox Church<br/>(Antioch-descended; W. Syriac liturgy)"]
-    C --> C3["Armenian Apostolic Church<br/>(independent synod, 506 CE)"]
-    C --> C4["Ethiopian Orthodox<br/>Tewahedo Church<br/>(via Alexandria, 4th c.)"]
+    E --> E1["Russian Orthodox<br/>Moscow<br/>1589"]
 
-    C4 --> C41["Eritrean Orthodox<br/>Tewahedo Church<br/>(split 1993, w/ independence)"]
+    subgraph SG_F [" "]
+        F1["Eastern Catholic<br/>(Byzantine-rite family)<br/>Ukraine / Eastern Europe<br/>1596"]
+        F2["Old Catholic Church<br/>Utrecht, Netherlands<br/>1723 / 1870"]
+    end
+    F --> F1
+    F --> F2
+    F --> G["Protestant Reformation<br/>Wittenberg, Germany<br/>1517"]
 
-    D --> E["Eastern Orthodox Church<br/>(Great Schism, 1054)"]
-    D --> F["Roman Catholic Church<br/>(Great Schism, 1054)"]
+    G --> H["Lutheran<br/>Germany<br/>1517"]
+    G --> I["Reformed / Presbyterian<br/>Zurich, Switzerland<br/>1523"]
+    G --> J["Anglican<br/>England<br/>1534"]
 
-    E --> E1["Russian, Greek, Serbian,<br/>& other autocephalous churches"]
+    I --> K["Anabaptist<br/>Zurich, Switzerland<br/>1525"]
 
-    F --> F1["Old Catholic Church<br/>(1870, Vatican I split)"]
-    F --> G["Protestant Reformation<br/>(1517, Martin Luther)"]
+    I --> I1["Presbyterian<br/>Scotland<br/>1560"]
+    I --> N["American Restorationism<br/>Kentucky, USA<br/>1801"]
 
-    G --> H["Lutheran"]
-    G --> I["Reformed / Calvinist<br/>(John Calvin)"]
-    G --> J["Anglican<br/>(Henry VIII, 1534)"]
-    G --> K["Anabaptist<br/>(Radical Reformation)"]
+    J --> J1["Puritan-descended family<br/>(Congregationalist, Baptist, Quaker)<br/>England<br/>1580s"]
+    J --> J2["Methodist<br/>England<br/>1738"]
+    J2 --> M["Pentecostalism<br/>Los Angeles, USA<br/>1906"]
+    M --> M1["Word of Faith /<br/>Prosperity Gospel<br/>Tulsa, Oklahoma, USA<br/>1974"]
 
-    I --> I1["Presbyterian"]
-    I --> I2["Congregationalist"]
-    I --> I3["Baptist<br/>(via English Separatists)"]
+    K --> K1["Mennonite<br/>Netherlands<br/>1536"]
+    K --> K2["Hutterite<br/>Moravia<br/>1533"]
 
-    J --> J1["Episcopalian<br/>(US branch)"]
-    J --> J2["Methodist<br/>(John Wesley, 18th c.)"]
-    J --> J3["Puritan movement"]
+    subgraph SG_N [" "]
+        N1["Stone-Campbell /<br/>Disciples of Christ<br/>Kentucky, USA<br/>1801"]
+        N2["Seventh-day Adventist<br/>New York, USA<br/>1863"]
+        N3["Jehovah's Witnesses<br/>Pennsylvania, USA<br/>1870s"]
+        N4["Mormonism / LDS<br/>New York, USA<br/>1830"]
+    end
+    N --> N1
+    N --> N2
+    N --> N3
+    N --> N4
 
-    K --> K1["Mennonite"]
-    K --> K2["Amish"]
-    K --> K3["Hutterite"]
+    %% Edge coloring: blue = political/locale, red = theological/governance, purple = mixed causation
+    linkStyle 0,1,2,9,10 stroke:#9b59b6,stroke-width:2.5px
+    linkStyle 4,5,11,12,17 stroke:#3498db,stroke-width:2.5px
+    linkStyle 3,13,14,15,16,18,20,21,22,23,24,25,26 stroke:#e74c3c,stroke-width:2.5px
 
-    J2 --> L["Holiness Movement<br/>(19th c.)"]
-    I3 --> L
-    L --> M["Pentecostalism<br/>(Azusa Street, 1906)"]
-    M --> M1["Assemblies of God"]
-    M --> M2["Church of God in Christ"]
-    M --> M3["Charismatic Movement<br/>(1960s, cross-denominational)"]
-
-    F --> N["American Restorationism<br/>(19th c.)"]
-    N --> N1["Churches of Christ /<br/>Disciples of Christ"]
-    N --> N2["Latter-day Saint movement<br/>(Joseph Smith, 1830)"]
-    N --> N3["Jehovah's Witnesses<br/>(1870s)"]
-    N --> N4["Seventh-day Adventist"]
-
-    style A fill:#e8d4b8,stroke:#333,color:#000000
-    style D fill:#e8d4b8,stroke:#333,color:#000000
-    style G fill:#e8d4b8,stroke:#3313,color:#000000
+    style A fill:#f4e4c1,stroke:#333,color:#1a1a1a
+    style D fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style G fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style SG_B fill:none,stroke:none
+    style SG_C fill:none,stroke:none
+    style SG_F fill:none,stroke:none
+    style SG_N fill:none,stroke:none

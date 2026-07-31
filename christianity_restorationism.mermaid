@@ -1,0 +1,86 @@
+flowchart TD
+    F["Roman Catholic<br/>Rome<br/>1054"]
+    F -->|"sola scriptura /<br/>sola fide"| G["Protestant Reformation<br/>Wittenberg, Germany<br/>1517"]
+
+    G -->|"further reform<br/>(Zwingli/Calvin)"| I["Reformed / Calvinist<br/>Zurich, Switzerland<br/>1523"]
+    G -->|"royal supremacy<br/>(Henry VIII)"| J["Anglican<br/>England<br/>1534"]
+
+    I -->|"theonomy;<br/>postmillennialism"| I4["Christian<br/>Reconstructionism<br/>California, USA<br/>1973"]
+    I -->|"primitivism;<br/>no creed but Bible"| N["American Restorationism<br/>Kentucky, USA<br/>1801"]
+
+    subgraph SG_REST [" "]
+        N1["Stone-Campbell<br/>Movement<br/>Kentucky, USA<br/>1801"]
+        N1a["Churches of Christ<br/>USA<br/>1906"]
+        N1b["Disciples of Christ<br/>USA<br/>1906"]
+        N1c["Christian Churches /<br/>Churches of Christ<br/>USA<br/>1927–1971"]
+        N2["Millerite Movement<br/>New York, USA<br/>1830s"]
+        N2a["Seventh-day<br/>Adventist Church<br/>USA<br/>1863"]
+        N2b["Advent Christian<br/>Church<br/>USA<br/>1845"]
+        N3["Bible Student<br/>Movement<br/>Pennsylvania, USA<br/>1870s"]
+        N3a["Jehovah's<br/>Witnesses<br/>USA<br/>1931"]
+        N3b["Dawn Bible Students /<br/>LHMM<br/>USA<br/>1918–1931"]
+    end
+    N -->|"no creed but the Bible"| N1
+    N1 -->|"a cappella; no<br/>missionary societies"| N1a
+    N1 -->|"instrumental music;<br/>organized missions"| N1b
+    N1b -->|"rejected Disciples'<br/>liberalism"| N1c
+    N -->|"imminent 2nd Coming<br/>(Daniel 8:14)"| N2
+    N2 -->|"Investigative<br/>Judgment; Sabbath"| N2a
+    N2 -->|"rejected specific<br/>date-setting"| N2b
+    N -->|"Russell; conditional<br/>immortality"| N3
+    N3 -->|"Rutherford's<br/>centralization"| N3a
+    N3 -->|"rejected Rutherford's<br/>authority"| N3b
+
+    subgraph SG_MORMON [" "]
+        N4["Mormonism<br/>(LDS movement)<br/>New York, USA<br/>1830"]
+        N4a["LDS Church<br/>(Utah)<br/>Utah, USA<br/>1847"]
+        N4b["Community of Christ<br/>(RLDS)<br/>Missouri, USA<br/>1860"]
+        N4c["Strangite / other<br/>splinters<br/>Michigan, USA<br/>1844"]
+        N4d["Mormon Fundamentalist<br/>groups (FLDS etc.)<br/>Utah / Arizona, USA<br/>1890s+"]
+    end
+    N -->|"new revelation;<br/>golden plates"| N4
+    N4 -->|"Brigham Young<br/>succession"| N4a
+    N4 -->|"rejected polygamy;<br/>Joseph Smith III"| N4b
+    N4 -->|"James Strang<br/>succession claim"| N4c
+    N4a -->|"rejected 1890<br/>Manifesto"| N4d
+
+    J -->|"further reform<br/>(Puritan)"| J1["Puritan / Separatist<br/>movement<br/>England<br/>1580s"]
+    J1 -->|"believer's baptism<br/>(Anabaptist contact)"| J1b["Baptist<br/>Amsterdam, Netherlands<br/>1609"]
+    J1b -->|"pro-slavery<br/>split (1845)"| J1b1["Southern Baptist<br/>Convention<br/>USA<br/>1845"]
+    J -->|"Arminian;<br/>entire sanctification"| J2["Methodist<br/>England<br/>1738"]
+    J2 -->|"second blessing<br/>(entire sanctification)"| J2a["Holiness Movement<br/>New York, USA<br/>1835"]
+    J2a -->|"third blessing;<br/>tongues as evidence"| M["Pentecostalism<br/>Los Angeles, USA<br/>1906"]
+
+    subgraph SG_PENT [" "]
+        M1["Assemblies of God<br/>USA<br/>1914"]
+        M2["Church of God<br/>in Christ<br/>USA<br/>1914"]
+        M3["Oneness Pentecostalism<br/>(UPCI)<br/>USA<br/>1916"]
+        M4["Word of Faith /<br/>Prosperity Gospel<br/>Tulsa, Oklahoma, USA<br/>1974"]
+        M5["Charismatic Movement<br/>Van Nuys, California, USA<br/>1960"]
+        M5a["Catholic Charismatic<br/>Renewal (CHARIS)<br/>Pittsburgh, USA<br/>1967"]
+        M5b["Third Wave / Vineyard<br/>California, USA<br/>1980s"]
+        M6["'New Calvinism'<br/>(cross-denom.)<br/>USA<br/>2000s"]
+        M7["New Apostolic<br/>Reformation<br/>USA<br/>1975"]
+    end
+    M -->|"Finished Work<br/>doctrine"| M1
+    M -->|"Holiness 3-stage +<br/>racial split"| M2
+    M -->|"modalism; baptism<br/>in Jesus' name"| M3
+    M -->|"positive confession;<br/>seed faith"| M4
+    M -->|"gifts w/o leaving<br/>home denomination"| M5
+    M5 -->|"Vatican-recognized,<br/>2019"| M5a
+    M5 -->|"gifts; no distinct<br/>2nd/3rd blessing"| M5b
+    M5b -->|"Seven Mountain<br/>Mandate"| M7
+    M5b -->|"Reformed-Charismatic<br/>hybrid (Driscoll)"| M6
+    M6 -.->|"shared Calvinist<br/>soteriology"| I
+
+    %% Edge coloring: blue = political/locale, red = theological/governance, purple = mixed causation
+    linkStyle 2,22 stroke:#3498db,stroke-width:2.5px
+    linkStyle 27,33 stroke:#9b59b6,stroke-width:2.5px
+    linkStyle 0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,28,29,30,31,32,34 stroke:#e74c3c,stroke-width:2.5px
+    linkStyle 35 stroke:#999,stroke-width:1.5px,stroke-dasharray: 5 5
+
+    style F fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style G fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style SG_REST fill:none,stroke:none
+    style SG_MORMON fill:none,stroke:none
+    style SG_PENT fill:none,stroke:none
