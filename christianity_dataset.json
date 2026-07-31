@@ -5,7 +5,10 @@
     "schema_notes": {
       "entities": "Each entity is a church, movement, or event. 'parent_id' represents the PRIMARY descent relationship (the main tree edge). Non-hierarchical connections (parallel development, influence, reconciliation, severed communion, mergers) are captured separately in 'relationships'.",
       "cause_type": "One of: theological (doctrinal/governance dispute), political (locale/national/colonial), mixed (both theological and political), ethnic_national (identity-based, distinct from colonial-political), or null (pure naming/continuation, not a real differentiation)",
-      "status": "One of: extant, extinct, merged, dominant_continuation"
+      "status": "One of: extant, extinct, merged, dominant_continuation",
+      "doctrinal_reversion": "A relationship type for cases where a later movement, with no institutional link to an earlier dispute, independently reopens a Christological or Trinitarian question the early Church councils had already argued and closed. Distinct from 'influence_not_descent', which covers non-doctrinal influence (missionary contact, political shelter, methodological borrowing) rather than an independently-arrived-at doctrinal echo. Current instances: Arianism->Jehovah's Witnesses, Arianism->American Unitarianism, Modalism/Sabellianism->Oneness Pentecostalism, and the double case of ante_nicene_christianity/Arianism->Doukhobors. No confirmed modern instance of a Nestorian (two-persons) or miaphysite (one-nature) reversion has been identified yet -- this remains an open question (see Open Discussion Threads, item 2).",
+      "canonical_irregularity": "A relationship type for cases where a group's clergy operate without regular jurisdictional mandate from Rome but without a full doctrinal break or denial of papal legitimacy -- distinct from both ordinary communion and full schism. Currently applied to SSPX's 1988-2009 excommunication/lifting. Contrast with 'schism_severity_gradient', which captures the comparative pattern across an entire cluster of related groups rather than a single event.",
+      "data_integrity_fix_2026": "Three entity ids (pietism, world_methodist_council, anglican_communion) were referenced in 'relationships' entries from earlier sessions but had never been added to the 'entities' array. Added during the influence_not_descent sweep to fix the dangling references."
     }
   },
   "entities": [
@@ -2122,26 +2125,194 @@
       "cause_type": "theological",
       "cause_description": "Rejected the 1890 Manifesto ending polygamy, doubling down on continued literal plural marriage as essential to exaltation -- the opposite trajectory from Community of Christ's liberalizing drift.",
       "notes": "Separate, severe documented abuse scandals involving underage plural marriages."
+    },
+    {
+      "id": "modalism_sabellianism",
+      "name": "Modalism / Sabellianism",
+      "aka": "Patripassianism",
+      "category": "extinct_movement",
+      "origin_family": "pre_nicene",
+      "location": "Rome / North Africa",
+      "year": "late 2nd-3rd c.",
+      "status": "extinct",
+      "parent_id": "ante_nicene_christianity",
+      "cause_type": "theological",
+      "cause_description": "Taught Father, Son, and Holy Spirit are not distinct persons but three modes/manifestations of one God, denying real distinction within the Godhead. Associated with Sabellius; opposed by Tertullian and condemned in stages through the 3rd c. (e.g. Paul of Samosata's Antioch, 268), predating and distinct from the Arian controversy Nicaea itself addressed.",
+      "notes": "No living ancient institutional descendant. Independently revived in the 20th c. by Oneness Pentecostalism -- a clean 'doctrinal reversion' case, since Oneness theology was arrived at through Azusa-era biblical literalism with no institutional link to 3rd c. Sabellianism at all."
+    },
+    {
+      "id": "doukhobors",
+      "name": "Doukhobors",
+      "aka": "Spirit Wrestlers",
+      "category": "independent_movement",
+      "origin_family": "chalcedonian",
+      "location": "Russia (Tambov / Ukraine); later Saskatchewan/BC, Canada",
+      "year": "mid-18th c. (organized by 1780s)",
+      "status": "extant",
+      "parent_id": "russian_orthodox_church",
+      "cause_type": "theological",
+      "cause_description": "Rejected icons, the priesthood, sacraments, and church hierarchy entirely, relocating religious authority to inner conscience ('Christ within' every person) and oral tradition over written scripture; moved toward a non-Trinitarian view of Christ as moral exemplar rather than co-eternal God.",
+      "notes": "A double doctrinal reversion, unusual in reopening two separate ancient disputes at once: the Trinitarian/Christological question (echoing Arian-family positions) AND the pre-Nicene question of clerical hierarchy vs. decentralized, non-institutional Christian community (echoing the general shape of ante-Nicene Christianity before Constantine). Persecuted under the Tsars; mass emigration to Canada (1899) aided by Leo Tolstoy, using proceeds from Resurrection -- the main surviving population today is Canadian."
+    },
+    {
+      "id": "sspx",
+      "name": "Society of St. Pius X (SSPX)",
+      "aka": null,
+      "category": "schism_movement",
+      "origin_family": "roman_catholic",
+      "location": "Écône, Switzerland",
+      "year": "1970",
+      "status": "extant",
+      "parent_id": "roman_catholic_church",
+      "cause_type": "mixed",
+      "cause_description": "Archbishop Marcel Lefebvre founded a seminary/society rejecting the 'hermeneutic of rupture' reading of Vatican II -- specifically Dignitatis Humanae's religious liberty teaching (seen as contradicting 19th c. papal condemnations of the same idea in the Syllabus of Errors) and the post-conciliar liturgical reform. Does not deny the sitting pope's legitimacy.",
+      "notes": "1988 episcopal consecrations performed without papal mandate triggered automatic excommunication of the four bishops; lifted by Benedict XVI in 2009. Priestly faculties regularized 2015-17. Full canonical regularization (a status like FSSP's) remains unresolved as of 2026; talks under Francis and Leo XIV continue intermittently."
+    },
+    {
+      "id": "society_st_pius_v",
+      "name": "Society of St. Pius V",
+      "aka": null,
+      "category": "schism_branch",
+      "origin_family": "roman_catholic",
+      "location": "USA (multiple independent chapels)",
+      "year": "1983",
+      "status": "extant",
+      "parent_id": "sspx",
+      "cause_type": "theological",
+      "cause_description": "Splintered from SSPX when a faction judged Lefebvre himself too willing to negotiate with Rome; leans further toward sedevacantism than SSPX's official position.",
+      "notes": "Small and fragmented; illustrates that the traditionalist Catholic world has its own internal fault line over how much compromise with Rome is tolerable -- a schism off a schism."
+    },
+    {
+      "id": "cmri",
+      "name": "Congregation of Mary Immaculate Queen (CMRI)",
+      "aka": "Mount St. Michael's",
+      "category": "new_denomination",
+      "origin_family": "roman_catholic",
+      "location": "Spokane, Washington, USA",
+      "year": "1967",
+      "status": "extant",
+      "parent_id": "roman_catholic_church",
+      "cause_type": "theological",
+      "cause_description": "Full sedevacantism: holds that post-Vatican II popes taught material heresy and thereby forfeited the papal office, leaving the see vacant. A strictly larger claim than SSPX's, requiring a theory of how a validly elected pope can lose the office through heresy.",
+      "notes": "Operates its own seminary, parishes, and sacraments entirely outside any Rome relationship; apostolic succession for its bishops traces through a single irregular 1948 consecration. No reconciliation process exists since there is no shared premise -- it does not recognize the sitting pope as pope at all."
+    },
+    {
+      "id": "palmarian_catholic_church",
+      "name": "Palmarian Catholic Church",
+      "aka": null,
+      "category": "new_denomination",
+      "origin_family": "roman_catholic",
+      "location": "El Palmar de Troya, Spain",
+      "year": "1975 / 1978",
+      "status": "extant",
+      "parent_id": "roman_catholic_church",
+      "cause_type": "theological",
+      "cause_description": "Began as an apparition-based traditionalist reaction to Vatican II, but crossed a line no other traditionalist group crossed: in 1978 it consecrated its own line of bishops and declared a rival papacy, rather than merely rejecting the current pope's legitimacy.",
+      "notes": "A fully separate church with its own continuous claimed papal succession, entirely outside Catholic communion by any definition -- functionally a new denomination rather than an irregular Catholic society. No reconciliation is on the table; Rome's relationship to it resembles its relationship to any other non-Catholic body."
+    },
+    {
+      "id": "franciscans_of_the_immaculate",
+      "name": "Franciscans of the Immaculate",
+      "aka": null,
+      "category": "internal_faction",
+      "origin_family": "roman_catholic",
+      "location": "Italy",
+      "year": "1970 (founded) / 2013 (crisis)",
+      "status": "extant",
+      "parent_id": "roman_catholic_church",
+      "cause_type": "theological",
+      "cause_description": "An existing Franciscan order (not a freestanding society) whose leadership developed strong pro-Latin-Mass, Vatican-II-skeptical sentiment, prompting direct Vatican intervention rather than a break in communion.",
+      "notes": "Placed under Vatican commissarial receivership in 2013, restricting the old Mass within the order and replacing leadership; remains inside the Church under direct Vatican administration. No break in communion ever occurred -- qualitatively different from the other entities in this cluster, an internal disciplinary matter rather than a schism."
+    },
+    {
+      "id": "roman_catholic_womenpriests",
+      "name": "Roman Catholic Womenpriests",
+      "aka": null,
+      "category": "new_movement",
+      "origin_family": "roman_catholic",
+      "location": "USA / international",
+      "year": "2002",
+      "status": "extant",
+      "parent_id": "roman_catholic_church",
+      "cause_type": "theological",
+      "cause_description": "Ordains women (and some married men) in defiance of Rome's teaching (Ordinatio Sacerdotalis, 1994) that priestly ordination is reserved to men and to be 'definitively held' by all the faithful -- the mirror-image liberal case to the traditionalist cluster above.",
+      "notes": "Automatic excommunication under canon law for both the women ordained and the bishop(s) who ordained them (the first, in 2002, were consecrated by a bishop whose identity Rome has kept undisclosed). Functions as a small, genuine breakaway sacramental body; no reconciliation track since the position directly contradicts settled teaching rather than being an ambiguous reception dispute like SSPX's."
+    },
+    {
+      "id": "pietism",
+      "name": "Pietism",
+      "aka": null,
+      "category": "cross_denominational_movement",
+      "origin_family": "lutheran",
+      "location": "Frankfurt, Germany",
+      "year": "1670s",
+      "status": "merged",
+      "parent_id": "lutheran",
+      "cause_type": "theological",
+      "cause_description": "Philipp Jakob Spener's Pia Desideria (1675) reacted against post-Thirty Years' War 'dead orthodoxy' -- doctrinal correctness without lived piety -- emphasizing small-group Bible study (collegia pietatis), lay spiritual life, and heart-religion over pure doctrinal precision.",
+      "notes": "Not a separate denomination -- a movement that ran through existing Lutheran and Reformed structures rather than founding new ones. Institutionalized via Francke's Halle Foundations, which also launched the first organized Protestant foreign missions. Directly produced the Moravian Church (via Zinzendorf's 1722 Herrnhut refuge) and has a Reformed-world parallel (the Dutch Nadere Reformatie) and a Scandinavian Lutheran revivalist parallel (the Haugean movement). This entity was previously referenced in the 'influence' relationship with Lutheran but had not been added to the entities list -- added here to fix that gap."
+    },
+    {
+      "id": "moravian_church",
+      "name": "Moravian Church",
+      "aka": "Unitas Fratrum",
+      "category": "hybrid_movement",
+      "origin_family": "lutheran",
+      "location": "Herrnhut, Saxony (Germany); ultimately Moravia",
+      "year": "1722 (refounded); 15th c. (Hussite root)",
+      "status": "extant",
+      "parent_id": "pietism",
+      "cause_type": "mixed",
+      "cause_description": "Count Nikolaus von Zinzendorf, a Pietist nobleman, gave refuge on his estate (Herrnhut) to Hussite-descended refugees fleeing Moravia/Bohemia, fusing their older Unitas Fratrum identity with his own Pietist 'heart religion' and hymn-centered devotional life.",
+      "notes": "Traces institutional roots to the pre-Reformation Hussite movement (15th c. Bohemia) but its living modern identity was refounded by 18th c. Pietism. Pioneered lay-driven Protestant missions and was the direct spiritual catalyst for John Wesley's 1738 Aldersgate conversion -- despite Methodism's institutional parent being Anglicanism, not the Moravian Church. See the influence_not_descent relationship with Methodist."
+    },
+    {
+      "id": "world_methodist_council",
+      "name": "World Methodist Council",
+      "aka": null,
+      "category": "administrative_seat",
+      "origin_family": "anglican",
+      "location": "Lake Junaluska, North Carolina, USA",
+      "year": "1881 (as the Ecumenical Methodist Conference); renamed 1951",
+      "status": "extant",
+      "parent_id": "methodist",
+      "cause_type": null,
+      "cause_description": null,
+      "notes": "Umbrella coordinating body for the worldwide Methodist family, not a church in its own right. Joined the Joint Declaration on the Doctrine of Justification in 2006. Previously referenced in a relationship but missing from the entities list -- added here to fix that gap."
+    },
+    {
+      "id": "anglican_communion",
+      "name": "Anglican Communion",
+      "aka": null,
+      "category": "administrative_seat",
+      "origin_family": "anglican",
+      "location": "London, England (Anglican Communion Office / Lambeth Palace)",
+      "year": "1867 (first Lambeth Conference)",
+      "status": "extant",
+      "parent_id": "anglican_church_of_england",
+      "cause_type": null,
+      "cause_description": null,
+      "notes": "Global fellowship of national/regional Anglican churches in communion with the Archbishop of Canterbury, not a single governing institution -- relevant to the 2025 GAFCON/ACNA effective schism and the various joint declarations/full-communion agreements referenced elsewhere in this dataset. Previously referenced in a relationship but missing from the entities list -- added here to fix that gap."
     }
   ],
   "relationships": [
     {
-      "type": "influence_not_descent",
+      "type": "doctrinal_reversion",
       "entities": [
         "arianism",
         "jehovahs_witnesses"
       ],
       "year": "modern",
-      "description": "JW Christology (Christ as created being, identified with Michael the archangel) closely mirrors Arius's condemned position, arrived at independently via 19th-20th c. Adventist-descended biblical literalism, not institutional continuity."
+      "description": "JW Christology (Christ as created being, identified with Michael the archangel) closely mirrors Arius's condemned position, arrived at independently via 19th-20th c. Adventist-descended biblical literalism, not institutional continuity -- a clean case of reopening a question Nicaea (325) had already closed, 1,500+ years later and with no link to the original dispute."
     },
     {
-      "type": "influence_not_descent",
+      "type": "doctrinal_reversion",
       "entities": [
         "arianism",
         "unitarian_american"
       ],
       "year": "1825",
-      "description": "American Unitarianism's rejection of the Trinity independently echoes the Arian/adoptionist question, arrived at via Enlightenment rationalism rather than any link to ancient Arianism."
+      "description": "American Unitarianism's rejection of the Trinity independently echoes the Arian/adoptionist question, arrived at via Enlightenment rationalism rather than any link to ancient Arianism -- reopening a question Nicaea (325) had already closed, with no institutional continuity to the ancient dispute."
     },
     {
       "type": "parallel_development",
@@ -2366,6 +2537,72 @@
       ],
       "year": "1844",
       "description": "Genuinely chaotic multi-claimant succession: Brigham Young (Quorum of Twelve Apostles' collective authority) won the largest following over Sidney Rigdon (rejected), James Strang (claimed a widely-disputed forged letter of authorization, crowned himself king), and Emma Smith/Joseph Smith III (rejected polygamy, founded RLDS in 1860)."
+    },
+    {
+      "type": "doctrinal_reversion",
+      "entities": [
+        "modalism_sabellianism",
+        "oneness_pentecostalism_upci"
+      ],
+      "year": "1913-1916",
+      "description": "Oneness Pentecostalism's 'Jesus' Name' modalist theology (Father/Son/Spirit as one person, not three) independently revives 3rd c. Sabellianism/Modalism -- a different and older ancient dispute than the more commonly-reopened Arian/Trinitarian question, arrived at through a 1913 Arroyo Seco camp meeting baptismal-formula debate with no institutional link to the ancient controversy."
+    },
+    {
+      "type": "doctrinal_reversion",
+      "entities": [
+        "ante_nicene_christianity",
+        "arianism",
+        "doukhobors"
+      ],
+      "year": "18th c.",
+      "description": "The Doukhobors independently reopen two separate ancient disputes at once: a non-Trinitarian Christology in the general shape of the Arian-family position, and (more unusually) the pre-Nicene question of decentralized, non-hierarchical, non-sacramental Christian community vs. institutional clergy -- the closest modern parallel to the ante-Nicene condition this whole dataset's root era represents, reopened with no institutional link to it."
+    },
+    {
+      "type": "canonical_irregularity",
+      "entities": [
+        "sspx",
+        "roman_catholic_church"
+      ],
+      "year": "1988-2009",
+      "description": "1988 episcopal consecrations performed by Lefebvre without papal mandate triggered automatic excommunication of the four consecrating/consecrated bishops under canon law; Benedict XVI lifted the excommunications in 2009 as a purely disciplinary (not doctrinal) act. Priestly faculties were separately regularized 2015-17. Distinguishes SSPX from bodies that deny the pope's legitimacy outright (CMRI) or that never had a break in communion at all (Franciscans of the Immaculate)."
+    },
+    {
+      "type": "schism_severity_gradient",
+      "entities": [
+        "franciscans_of_the_immaculate",
+        "sspx",
+        "cmri",
+        "palmarian_catholic_church"
+      ],
+      "year": "1970s-2013",
+      "description": "A structural gradient across the Vatican II traditionalist cluster: current relationship to Rome tracks almost exactly with the size of each group's founding claim, not the intensity of its stated grievance. Franciscans of the Immaculate never left communion (internal discipline only); SSPX never denied papal legitimacy (irregular but partially regularized); CMRI denies the sitting pope's legitimacy entirely (sedevacantism, no reconciliation premise); Palmarian invented a rival papacy outright (fully outside Catholic communion by any definition, no reconciliation possible)."
+    },
+    {
+      "type": "influence_not_descent",
+      "entities": [
+        "moravian_church",
+        "methodist"
+      ],
+      "year": "1738",
+      "description": "Wesley's decisive 'Aldersgate' conversion (1738) was directly catalyzed by Moravian contact -- a storm-at-sea encounter with Moravians en route to Georgia, and a subsequent Aldersgate Street meeting where he heard a reading of Luther's preface to Romans. Methodism's institutional parent is Anglicanism (Wesley never intended separation from it); the Moravian contribution is theological/experiential DNA, not an institutional lineage."
+    },
+    {
+      "type": "influence_not_descent",
+      "entities": [
+        "holiness_movement",
+        "baptist_movement"
+      ],
+      "year": "19th c.",
+      "description": "Holiness 'entire sanctification' revivalism spread well beyond its Methodist home through interdenominational camp meetings and, later, the Keswick Convention tradition, shaping independent and Baptist-tradition revivalist piety without any mainstream Baptist body institutionally splitting off as a distinct 'Holiness' denomination the way Methodism itself later did. This broader Baptist-adjacent revivalist culture is part of what fed into the Pentecostal movement alongside Holiness Methodism proper."
+    },
+    {
+      "type": "influence_not_descent",
+      "entities": [
+        "pietism",
+        "roman_catholic_church"
+      ],
+      "year": "17th c. (retrospective influence)",
+      "description": "Pietism's devotional forerunner, Johann Arndt's 'True Christianity' (1605), drew directly on late-medieval Catholic mystical writers -- Johannes Tauler, the anonymous 'Theologia Germanica', and Thomas a Kempis's 'Imitation of Christ' -- for its emphasis on interior transformation over external doctrinal correctness. No institutional link exists between Pietism and Catholic monastic mysticism; the borrowing is purely devotional and literary."
     }
   ]
 }
