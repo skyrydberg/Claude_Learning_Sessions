@@ -1,0 +1,183 @@
+flowchart TD
+
+    subgraph LEGEND [" "]
+        direction LR
+        LEG_CATH["Catholic-origin"]
+        LEG_ORTH["Orthodox-origin"]
+        LEG_LUTH["Lutheran-origin"]
+        LEG_REF["Reformed-origin"]
+        LEG_ANG["Anglican-origin"]
+        LEG_ANA["Anabaptist-origin"]
+        LEG_REST["Restorationist-origin"]
+        LEG_PENT["Pentecostal/Charismatic-origin"]
+        LEG_HUB(("cross-cutting<br/>force"))
+    end
+
+    %% ===== DENOMINATION NODES =====
+    RC["Roman Catholic Church<br/>(post–Vatican II)"]
+    UGCC["Ukrainian Greek<br/>Catholic Church"]
+
+    MOSCOW["Russian Orthodox<br/>Church (Moscow)"]
+    CONST["Ecumenical Patriarchate<br/>(Constantinople)"]
+    OCU["Orthodox Church<br/>of Ukraine"]
+    EOTC["Ethiopian Orthodox<br/>Tewahedo Church"]
+    OLDCATH["Old Catholic Church<br/>(Union of Utrecht)"]
+    PNCC["Polish National Catholic<br/>(Union of Scranton)"]
+
+    ELCA["ELCA"]
+    LCMS["LCMS"]
+    WELS["WELS"]
+
+    PCUSA["PCUSA"]
+    PCA["PCA"]
+    OPC["OPC"]
+
+    TEC["Episcopal Church<br/>(TEC)"]
+    ACNA["ACNA / GAFCON"]
+    COE["Church of England"]
+    UMC["United Methodist<br/>Church"]
+    GMC["Global Methodist<br/>Church"]
+    QUAKFGC["Quakers – FGC<br/>(liberal)"]
+    QUAKEFCI["Quakers – EFCI<br/>(evangelical)"]
+
+    MCUSA["Mennonite<br/>Church USA"]
+    COB["Church of the Brethren"]
+    CBC["Covenant Brethren<br/>Church"]
+
+    COC["Community of Christ"]
+    LDS["LDS Church"]
+    JW["Jehovah's Witnesses"]
+    SDA["Seventh-day<br/>Adventist Church"]
+
+    AG["Assemblies of God"]
+    CCR["Catholic Charismatic<br/>Renewal (CHARIS)"]
+    NEWCAL["'New Calvinism'<br/>(cross-denom.)"]
+
+    %% ===== HUB NODES: cross-cutting forces =====
+    HUB_LGBT(("LGBTQ Inclusion<br/>Fracture"))
+    HUB_WOMEN(("Women's Ordination<br/>Fracture"))
+    HUB_ABUSE(("Institutional Abuse<br/>Reckoning"))
+    HUB_MODLIB(("Modernism vs.<br/>Inerrancy Fracture"))
+    HUB_CHARIS(("Charismatic/Pentecostal<br/>Renewal Spread"))
+    HUB_WAR(("Russkii Mir /<br/>Ukraine War"))
+    HUB_ETHNIC(("Ethnic / National<br/>Identity Fracture"))
+
+    %% ===== HUB CONNECTIONS =====
+    HUB_LGBT --- ELCA
+    HUB_LGBT --- TEC
+    HUB_LGBT --- ACNA
+    HUB_LGBT --- MCUSA
+    HUB_LGBT --- COB
+    HUB_LGBT --- CBC
+    HUB_LGBT --- UMC
+    HUB_LGBT --- GMC
+    HUB_LGBT --- QUAKFGC
+    HUB_LGBT --- QUAKEFCI
+    HUB_LGBT --- COC
+    HUB_LGBT --- LDS
+    HUB_LGBT --- SDA
+    HUB_LGBT --- OLDCATH
+    HUB_LGBT --- PNCC
+
+    HUB_WOMEN --- PCUSA
+    HUB_WOMEN --- TEC
+    HUB_WOMEN --- SDA
+    HUB_WOMEN --- LDS
+    HUB_WOMEN --- COC
+    HUB_WOMEN --- OLDCATH
+    HUB_WOMEN --- PNCC
+    HUB_WOMEN --- QUAKFGC
+
+    HUB_ABUSE --- RC
+    HUB_ABUSE --- LDS
+    HUB_ABUSE --- JW
+    HUB_ABUSE --- MCUSA
+
+    HUB_MODLIB --- ELCA
+    HUB_MODLIB --- LCMS
+    HUB_MODLIB --- PCUSA
+    HUB_MODLIB --- PCA
+    HUB_MODLIB --- OPC
+
+    HUB_CHARIS --- RC
+    HUB_CHARIS --- CCR
+    HUB_CHARIS --- AG
+    HUB_CHARIS --- NEWCAL
+    HUB_CHARIS --- TEC
+
+    HUB_WAR --- MOSCOW
+    HUB_WAR --- CONST
+    HUB_WAR --- OCU
+    HUB_WAR --- UGCC
+
+    HUB_ETHNIC --- EOTC
+    HUB_ETHNIC --- OCU
+    HUB_ETHNIC --- MOSCOW
+
+    %% ===== BILATERAL ECUMENICAL / RECONCILIATION EDGES (dashed) =====
+    MOSCOW -.->|"1965 mutual lifting<br/>of excommunications"| RC
+    CONST -.->|"1965 mutual lifting<br/>of excommunications"| RC
+    ELCA -.->|"1999 Joint Declaration<br/>on Justification"| RC
+    ELCA -.->|"Called to Common<br/>Mission, 2001"| TEC
+    OLDCATH -.->|"Bonn Agreement,<br/>1931"| TEC
+    ELCA -.->|"Leuenberg Agreement,<br/>1973"| PCUSA
+
+    %% ===== STYLING =====
+    style LEG_CATH fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style LEG_ORTH fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style LEG_LUTH fill:#9ec5e8,stroke:#333,color:#1a1a1a
+    style LEG_REF fill:#a8d8a0,stroke:#333,color:#1a1a1a
+    style LEG_ANG fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style LEG_ANA fill:#f0c078,stroke:#333,color:#1a1a1a
+    style LEG_REST fill:#7fd0c8,stroke:#333,color:#1a1a1a
+    style LEG_PENT fill:#f0a8d8,stroke:#333,color:#1a1a1a
+    style LEG_HUB fill:#666,stroke:#333,color:#fff
+
+    style RC fill:#e8d4b8,stroke:#333,color:#1a1a1a
+    style UGCC fill:#e8d4b8,stroke:#333,color:#1a1a1a
+
+    style MOSCOW fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style CONST fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style OCU fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style EOTC fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style OLDCATH fill:#c9a8e0,stroke:#333,color:#1a1a1a
+    style PNCC fill:#c9a8e0,stroke:#333,color:#1a1a1a
+
+    style ELCA fill:#9ec5e8,stroke:#333,color:#1a1a1a
+    style LCMS fill:#9ec5e8,stroke:#333,color:#1a1a1a
+    style WELS fill:#9ec5e8,stroke:#333,color:#1a1a1a
+
+    style PCUSA fill:#a8d8a0,stroke:#333,color:#1a1a1a
+    style PCA fill:#a8d8a0,stroke:#333,color:#1a1a1a
+    style OPC fill:#a8d8a0,stroke:#333,color:#1a1a1a
+    style NEWCAL fill:#a8d8a0,stroke:#333,color:#1a1a1a
+
+    style TEC fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style ACNA fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style COE fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style UMC fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style GMC fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style QUAKFGC fill:#e89a9a,stroke:#333,color:#1a1a1a
+    style QUAKEFCI fill:#e89a9a,stroke:#333,color:#1a1a1a
+
+    style MCUSA fill:#f0c078,stroke:#333,color:#1a1a1a
+    style COB fill:#f0c078,stroke:#333,color:#1a1a1a
+    style CBC fill:#f0c078,stroke:#333,color:#1a1a1a
+
+    style COC fill:#7fd0c8,stroke:#333,color:#1a1a1a
+    style LDS fill:#7fd0c8,stroke:#333,color:#1a1a1a
+    style JW fill:#7fd0c8,stroke:#333,color:#1a1a1a
+    style SDA fill:#7fd0c8,stroke:#333,color:#1a1a1a
+
+    style AG fill:#f0a8d8,stroke:#333,color:#1a1a1a
+    style CCR fill:#f0a8d8,stroke:#333,color:#1a1a1a
+
+    style HUB_LGBT fill:#666,stroke:#333,color:#fff
+    style HUB_WOMEN fill:#666,stroke:#333,color:#fff
+    style HUB_ABUSE fill:#666,stroke:#333,color:#fff
+    style HUB_MODLIB fill:#666,stroke:#333,color:#fff
+    style HUB_CHARIS fill:#666,stroke:#333,color:#fff
+    style HUB_WAR fill:#666,stroke:#333,color:#fff
+    style HUB_ETHNIC fill:#666,stroke:#333,color:#fff
+
+    style LEGEND fill:none,stroke:#ccc
