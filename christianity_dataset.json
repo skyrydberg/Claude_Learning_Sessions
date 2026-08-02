@@ -8,7 +8,8 @@
       "status": "One of: extant, extinct, merged, dominant_continuation",
       "doctrinal_reversion": "A relationship type for cases where a later movement, with no institutional link to an earlier dispute, independently reopens a Christological or Trinitarian question the early Church councils had already argued and closed. Distinct from 'influence_not_descent', which covers non-doctrinal influence (missionary contact, political shelter, methodological borrowing) rather than an independently-arrived-at doctrinal echo. Current instances: Arianism->Jehovah's Witnesses, Arianism->American Unitarianism, Modalism/Sabellianism->Oneness Pentecostalism, and the double case of ante_nicene_christianity/Arianism->Doukhobors. No confirmed modern instance of a Nestorian (two-persons) or miaphysite (one-nature) reversion has been identified yet -- this remains an open question (see Open Discussion Threads, item 2).",
       "canonical_irregularity": "A relationship type for cases where a group's clergy operate without regular jurisdictional mandate from Rome but without a full doctrinal break or denial of papal legitimacy -- distinct from both ordinary communion and full schism. Currently applied to SSPX's 1988-2009 excommunication/lifting. Contrast with 'schism_severity_gradient', which captures the comparative pattern across an entire cluster of related groups rather than a single event.",
-      "data_integrity_fix_2026": "Three entity ids (pietism, world_methodist_council, anglican_communion) were referenced in 'relationships' entries from earlier sessions but had never been added to the 'entities' array. Added during the influence_not_descent sweep to fix the dangling references."
+      "data_integrity_fix_2026": "Three entity ids (pietism, world_methodist_council, anglican_communion) were referenced in 'relationships' entries from earlier sessions but had never been added to the 'entities' array. Added during the influence_not_descent sweep to fix the dangling references.",
+      "recurring_schism_pattern": "A relationship type flagging cases where structurally similar schisms recur across a single lineage for the same underlying reason -- e.g. hereditary succession disputes -- even without any direct causal link between the individual events. Distinct from 'schism_severity_gradient', which compares reconciliation status across a cluster of contemporaneous groups rather than recurrence across time."
     }
   },
   "entities": [
@@ -131,12 +132,26 @@
       "category": "schism",
       "origin_family": "church_of_the_east",
       "location": "Persia / Mesopotamia",
-      "year": "431",
+      "year": "410-424",
       "status": "extant",
       "parent_id": "nicene_christianity",
       "cause_type": "mixed",
-      "cause_description": "Nestorius's Christology (Christ as two loosely-joined persons) condemned at Ephesus in a politically ambushed council; survived because Sassanid Persia offered protection from Rome/Constantinople's reach.",
-      "notes": "Later Common Christological Declaration (1994) with Rome suggests condemnation partly reflected Greek/Syriac terminology gap rather than pure heresy."
+      "cause_description": "Formally organized under a Catholicos at the Synod of Seleucia-Ctesiphon (410, adopting the Nicene Creed) and declared answerable to no external ecclesiastical authority at the Synod of Dadyeshu (424). The church simply never received the Council of Ephesus (431) -- partly because it stood outside the Roman imperial system that convened it, partly because Cyril's formulations looked, to Antiochene readers, uncomfortably close to collapsing Christ's two natures. Its actual formal dyophysite turn came six decades later at the Synod of Beth Lapat (see 'synod_of_beth_lapat'), not in 431 itself -- treating 431 as the single origin point flattens a genuinely multi-generational process.",
+      "notes": "Christology was later fully systematized in Babai the Great's 'Book of the Union' (c. 615), which coined the 'qnoma' vocabulary distinguishing this church's position from both Byzantine dyophysitism and Alexandrian miaphysitism. The 1994 Common Christological Declaration with Rome (signed by John Paul II and Mar Dinkha IV) suggests the 431 condemnation partly reflected a Greek/Syriac terminology gap rather than pure heresy -- a 1,563-year span between the original dispute and its negotiated linguistic peace."
+    },
+    {
+      "id": "synod_of_beth_lapat",
+      "name": "Synod of Beth Lapat",
+      "aka": "Synod of Barsauma",
+      "category": "council_resolution",
+      "origin_family": "church_of_the_east",
+      "location": "Gundeshapur, Sassanid Persia",
+      "year": "484",
+      "status": "extinct",
+      "parent_id": "church_of_the_east",
+      "cause_type": "mixed",
+      "cause_description": "Convened by Metropolitan Barsauma of Nisibis after the deposition and execution of the pro-Byzantine Catholicos Babowai. Contemporary fragments suggest the synod adopted Theodore of Mopsuestia's Antiochene Christology as the church's doctrinal standard and abolished mandatory clerical celibacy (Barsauma married an ex-nun to lead by example). Sassanid court politics were a direct driver: Persian kings, at constant war with Christian Byzantium, had reason to encourage a Persian church doctrinally and structurally distinct from the Roman-imperial one.",
+      "notes": "Long treated as the clean moment the Church of the East 'officially became Nestorian,' but the synod's own acts don't survive -- what's known comes largely from a synod held over a century later (605). Modern scholarship notes Nestorius's own writings weren't translated into Syriac until the 6th century, undercutting the idea that Beth Lapat consciously adopted 'Nestorianism' by name in 484. The clerical-marriage reform was itself partially reversed by 544. A real marker, but messier and more retroactively narrated than older accounts suggest."
     },
     {
       "id": "oriental_orthodoxy",
@@ -150,7 +165,7 @@
       "parent_id": "nicene_christianity",
       "cause_type": "mixed",
       "cause_description": "Miaphysite Christology (one united nature in Christ) rejected Chalcedon's two-natures formula; entangled with Alexandria vs. Constantinople political rivalry following the chaotic 449 'Robber Synod'.",
-      "notes": "Modern joint Christological declarations with Rome (1973-1994) suggest 'monophysite' was largely a mischaracterization of the actual miaphysite position."
+      "notes": "Pope Paul VI and Coptic Pope Shenouda III signed a Common Declaration on Christology in Rome on 10 May 1973 -- the first time in over 1,500 years the two sees had jointly affirmed shared faith in Christ, avoiding the disputed 'nature(s)' terminology entirely. Pope John Paul II and Syriac Orthodox Patriarch Ignatius Zakka I Iwas followed with their own Common Declaration in 1984, stating outright that the ancient schism arose from terminology and culture rather than substance of faith. Separately, in September 1990 the Eastern Orthodox and Oriental Orthodox families (without Rome) reached their own Chambesy agreed statement recommending mutual lifting of historic anathemas -- not yet ratified by all member churches on either side as of this writing."
     },
     {
       "id": "chalcedonian_christianity",
@@ -179,6 +194,20 @@
       "cause_type": "theological",
       "cause_description": "Portion of Church of the East entered communion with Rome, retaining East Syriac liturgy and married clergy.",
       "notes": null
+    },
+    {
+      "id": "ancient_church_of_the_east",
+      "name": "Ancient Church of the East",
+      "aka": null,
+      "category": "schism",
+      "origin_family": "church_of_the_east",
+      "location": "Baghdad, Iraq",
+      "year": "1968",
+      "status": "extant",
+      "parent_id": "church_of_the_east",
+      "cause_type": "mixed",
+      "cause_description": "Traditionalist bishops and clergy, unhappy with Patriarch Mar Eshai Shimun XXIII's 1964 adoption of the Gregorian calendar and other liturgical reforms -- compounded by his decades-long residence abroad and unresolved hereditary-succession disputes -- elected a rival patriarch, Mar Thoma Darmo, in 1968.",
+      "notes": "Structurally echoes the 1552 Sulaqa schism that produced the Chaldean Catholic Church: both are triggered by discontent with hereditary patriarchal succession combined with a long-absent patriarch, rather than by a doctrinal dispute (see the 'recurring_schism_pattern' relationship). Formal reunification talks between the Assyrian Church of the East and the Ancient Church of the East began in May 2022 and remain unresolved as of this writing."
     },
     {
       "id": "saint_thomas_christians",
@@ -220,7 +249,7 @@
       "parent_id": "saint_thomas_christians",
       "cause_type": "political",
       "cause_description": "Coonan Cross Oath (1653): mass rejection of Portuguese/Rome authority; the community subsequently re-aligned with Syriac Orthodoxy (Oriental Orthodox/miaphysite), a genuine theological jump from its Church-of-the-East roots.",
-      "notes": null
+      "notes": "The 1912 Malankara Orthodox/Jacobite division (see 'jacobite_syrian_christian') was a fork of this single 1653-1912 body into two co-equal successors, not a later child splitting off an already-distinct 'Malankara Orthodox Syrian Church' -- that specific name only crystallizes in 1912, alongside 'Jacobite Syrian Christian Church', out of what had until then been one undifferentiated Malankara Church."
     },
     {
       "id": "jacobite_syrian_christian",
@@ -229,12 +258,12 @@
       "category": "schism",
       "origin_family": "church_of_the_east",
       "location": "Kerala, India",
-      "year": "20th c.",
+      "year": "1912",
       "status": "extant",
-      "parent_id": "malankara_orthodox_syrian",
+      "parent_id": "saint_thomas_christians",
       "cause_type": "theological",
-      "cause_description": "Split over how much governing authority the Syriac Orthodox Patriarch of Antioch should hold over the Indian church's internal affairs.",
-      "notes": null
+      "cause_description": "A 1912 dispute over whether the Malankara Church (formed 1653 at the Coonan Cross Oath, and itself already the source of the 1836-89 Mar Thoma split) should have its own autocephalous Catholicos (reviving the ancient 'Catholicos of the East' title) or remain fully subject to the Patriarch of Antioch split the remaining body into two co-equal successors: those upholding Antioch's continuing jurisdiction became the Jacobite Syrian Christian Church, while the autocephaly side retained the 'Malankara Orthodox Syrian Church' name.",
+      "notes": "Modeled here as a sibling of 'malankara_orthodox_syrian' under their shared parent, not as its child -- both names emerge from the same 1912 fork of one previously undifferentiated body, so a parent-child edge between them would misrepresent which came first. Almost entirely a jurisdictional/authority dispute rather than a doctrinal one -- contrast with the genuinely doctrinal Mar Thoma split of 1836-89. Generated recurring church-property litigation in Indian courts across the 20th and 21st centuries, with Supreme Court rulings in 1958, 1995, and 2017 each attempting (not fully successfully) to settle the dispute."
     },
     {
       "id": "malankara_syrian_catholic",
@@ -247,8 +276,22 @@
       "status": "extant",
       "parent_id": "saint_thomas_christians",
       "cause_type": "theological",
-      "cause_description": "19th-20th c. reunion with Rome from the Orthodox side, retaining West Syriac liturgy.",
+      "cause_description": "1930 reunion with Rome from the Orthodox side, retaining West Syriac liturgy.",
       "notes": null
+    },
+    {
+      "id": "malabar_independent_syrian_church",
+      "name": "Malabar Independent Syrian Church",
+      "aka": "Thozhiyoor Church",
+      "category": "schism_branch",
+      "origin_family": "church_of_the_east",
+      "location": "Thozhiyoor, Kerala, India",
+      "year": "1772",
+      "status": "extant",
+      "parent_id": "saint_thomas_christians",
+      "cause_type": "political",
+      "cause_description": "Mar Koorilos (Cyril), expelled from Travancore and Cochin by the reigning Malankara Metropolitan Mar Dionysius I, established an independent see at Thozhiyoor rather than submit to that authority.",
+      "notes": "The earliest permanent splinter within the Kerala Saint Thomas Christian community -- predates the Mavelikara Synod (1836) by 64 years and the 1912 Malankara Orthodox/Jacobite division by well over a century. Small, but a notable early precedent for the fragmentation pattern that follows it."
     },
     {
       "id": "mar_thoma_syrian_church",
@@ -257,12 +300,12 @@
       "category": "reform_movement",
       "origin_family": "church_of_the_east",
       "location": "Kerala, India",
-      "year": "19th c.",
+      "year": "1836-1889",
       "status": "extant",
       "parent_id": "malankara_orthodox_syrian",
       "cause_type": "theological",
-      "cause_description": "Anglican-missionary-influenced reform: vernacular liturgy, reduced sacramental emphasis, while retaining Syriac roots.",
-      "notes": null
+      "cause_description": "CMS Anglican missionaries had been embedded as advisors to the Malankara Church since 1815; the 1836 Synod of Mavelikara formally severed that relationship and reaffirmed Antiochene/Syriac tradition. A reform faction led by Abraham Malpan rejected the reversal and kept pushing Protestant-influenced changes -- vernacular liturgy, rejection of prayers for the dead and certain sacramental language -- leading to decades of internal conflict and litigation (the 'Seminary Case'), resolved in 1889 in favor of the traditionalist side, after which the reformists formally organized as their own church.",
+      "notes": "A genuinely doctrinal schism, unlike the later 1912 Malankara Orthodox/Jacobite split (see 'jacobite_syrian_christian'), which was almost entirely about jurisdictional authority rather than theology."
     },
     {
       "id": "coptic_orthodox",
@@ -274,8 +317,8 @@
       "year": "451",
       "status": "extant",
       "parent_id": "oriental_orthodoxy",
-      "cause_type": null,
-      "cause_description": null,
+      "cause_type": "theological",
+      "cause_description": "Rejected Chalcedon's two-natures Christology alongside the rest of Oriental Orthodoxy, under the leadership of Pope Dioscorus of Alexandria, who was deposed and exiled by the council itself for refusing to sign.",
       "notes": "Longest continuous minority-under-Islamic-rule experience of any Oriental Orthodox church (since 641 CE); never fragmented internally."
     },
     {
@@ -285,12 +328,12 @@
       "category": "reunion",
       "origin_family": "oriental_orthodoxy",
       "location": "Egypt",
-      "year": "18th-19th c.",
+      "year": "1741-1899",
       "status": "extant",
       "parent_id": "coptic_orthodox",
       "cause_type": "theological",
-      "cause_description": null,
-      "notes": null
+      "cause_description": "Individual conversions from 1741 (Bishop Athanasius of Jerusalem entering Roman communion) onward, but with no functioning hierarchy for over a century -- two successive converted bishops went unconsecrated since there was no local Catholic Coptic bishop available to ordain them. A merely titular patriarchate was created in 1824 on a mistaken assumption about Ottoman wishes; Pope Leo XIII finally restored a functioning patriarchate in 1895, with Cyril Makarios (Cyril II) formally installed as patriarch in 1899.",
+      "notes": "A rare case where 'founding year' genuinely spans over 150 years (1741-1899) between first conversion and a fully functioning independent hierarchy, longer than almost any other reunion entity in this dataset."
     },
     {
       "id": "coptic_evangelical_church",
@@ -316,8 +359,8 @@
       "year": "451",
       "status": "extant",
       "parent_id": "oriental_orthodoxy",
-      "cause_type": null,
-      "cause_description": null,
+      "cause_type": "theological",
+      "cause_description": "Rejected Chalcedon's two-natures Christology, with Severus of Antioch as its foundational theologian articulating the miaphysite position against the Chalcedonian formula in the decades following 451.",
       "notes": "West Syriac (Aramaic-descended) liturgy. Devastated by 20th c. Sayfo genocide (1914-20) and Syrian civil war/ISIS displacement; now heavily diaspora-based."
     },
     {
@@ -327,12 +370,12 @@
       "category": "reunion",
       "origin_family": "oriental_orthodoxy",
       "location": "Syria / Lebanon",
-      "year": "1783",
+      "year": "1782-1783",
       "status": "extant",
       "parent_id": "syriac_orthodox",
       "cause_type": "theological",
-      "cause_description": null,
-      "notes": null
+      "cause_description": "Michael Jarweh, Syriac Orthodox Metropolitan of Aleppo, had privately professed Catholicism years earlier; elected Syriac Orthodox Patriarch of Antioch in 1781-82, he publicly declared himself Catholic shortly after taking office and fled to Mount Lebanon, founding the still-standing Sharfeh monastery and an unbroken line of Catholic patriarchs from his 1783 installation onward.",
+      "notes": "An earlier, shorter-lived Catholic patriarchal line had briefly existed from 1662 to 1702 before lapsing -- Jarweh's 1782 declaration is the second, ultimately durable, attempt at the same union."
     },
     {
       "id": "armenian_apostolic_church",
@@ -358,8 +401,8 @@
       "year": "301/506",
       "status": "extant",
       "parent_id": "armenian_apostolic_church",
-      "cause_type": null,
-      "cause_description": null,
+      "cause_type": "founding",
+      "cause_description": "Established as the seat of the Armenian Church following Gregory the Illuminator's conversion of King Tiridates III in 301, the traditional date of Armenia's official adoption of Christianity.",
       "notes": "The 'mother see' of Armenian Apostolic Christianity."
     },
     {
@@ -387,7 +430,7 @@
       "status": "extant",
       "parent_id": "armenian_apostolic_church",
       "cause_type": "theological",
-      "cause_description": null,
+      "cause_description": "Followed repeated smaller-scale reunion attempts dating back to Crusader-era Cilician contacts with Rome; Pope Benedict XIV formally established a distinct Armenian Catholic Patriarchate in 1742.",
       "notes": null
     },
     {
@@ -439,12 +482,12 @@
       "category": "reunion",
       "origin_family": "oriental_orthodoxy",
       "location": "Ethiopia",
-      "year": "19th-20th c.",
+      "year": "1930",
       "status": "extant",
       "parent_id": "ethiopian_orthodox_tewahedo",
       "cause_type": "theological",
-      "cause_description": null,
-      "notes": null
+      "cause_description": "The modern Ethiopian Catholic Church, established in 1930 using the Ge'ez Rite, is a wholly distinct and much later development from an earlier, dramatically failed 17th-century attempt: Portuguese Jesuit missionary Pedro Paez converted Emperor Susenyos, who made Catholicism the state religion in 1622 and installed Jesuit Afonso Mendes as Catholic Patriarch -- only for the enforced Latinization to provoke widespread rebellion, leading Susenyos's son and successor Fasilides to expel the Jesuits and restore Orthodoxy by 1633.",
+      "notes": "A roughly 300-year gap separates the violently rejected 17th-century Jesuit patriarchate from the durable modern church -- one of the largest such gaps between a failed and a successful reunion attempt with the same See anywhere in this dataset."
     },
     {
       "id": "ethiopian_pentay_movement",
@@ -458,7 +501,7 @@
       "parent_id": "ethiopian_orthodox_tewahedo",
       "cause_type": "theological",
       "cause_description": "20th c. evangelical/Pentecostal revival movement; now a large, still-growing domestic rival to Orthodox dominance.",
-      "notes": null
+      "notes": "'P'ent'ay' derives from the Amharic rendering of 'Pentecostal,' now used broadly in Ethiopia and Eritrea for evangelical Protestants generally, not just Pentecostals specifically."
     },
     {
       "id": "oromia_orthodox_synod",
@@ -514,7 +557,7 @@
       "parent_id": "chalcedonian_christianity",
       "cause_type": "mixed",
       "cause_description": "Great Schism: Filioque clause + papal supremacy claims, layered on centuries of Rome/Constantinople political divergence following the collapse of the Western Roman Empire (476) and the 7th c. loss of Alexandria/Antioch/Jerusalem to Islamic conquest.",
-      "notes": "1054 event itself (Humbert/Cerularius mutual excommunication) was almost bureaucratic; real hardening came via the 1204 Fourth Crusade sack of Constantinople. Two prior failed reunion councils: Lyon (1274), Florence (1439), both rejected by Byzantine laity/clergy."
+      "notes": "1054 event itself (Humbert/Cerularius mutual excommunication) was almost bureaucratic; real hardening came via the 1204 Fourth Crusade sack of Constantinople. Two prior failed reunion councils: Lyon (1274), Florence (1439), both rejected by Byzantine laity/clergy. The mutual excommunications were formally lifted on 7 December 1965 by Pope Paul VI and Ecumenical Patriarch Athenagoras I, read simultaneously in Rome and Istanbul -- but this 'lifting of the anathemas' explicitly did not restore full sacramental communion, and the underlying disputes (papal primacy, the Filioque) remain unresolved."
     },
     {
       "id": "russian_orthodox_church",
@@ -2603,6 +2646,15 @@
       ],
       "year": "17th c. (retrospective influence)",
       "description": "Pietism's devotional forerunner, Johann Arndt's 'True Christianity' (1605), drew directly on late-medieval Catholic mystical writers -- Johannes Tauler, the anonymous 'Theologia Germanica', and Thomas a Kempis's 'Imitation of Christ' -- for its emphasis on interior transformation over external doctrinal correctness. No institutional link exists between Pietism and Catholic monastic mysticism; the borrowing is purely devotional and literary."
+    },
+    {
+      "type": "recurring_schism_pattern",
+      "entities": [
+        "chaldean_catholic_church",
+        "ancient_church_of_the_east"
+      ],
+      "year": "1552, 1968",
+      "description": "Both schisms in the Church of the East line follow the same shape: hereditary patriarchal succession combined with a long-absent or otherwise unpopular patriarch -- not a doctrinal dispute -- precipitates a rival-patriarch election. The 1552 Sulaqa schism additionally involved a now-known-fabricated predecessor patriarch invented to bolster the rebels' legitimacy claim to Rome; no confirmed parallel exists for 1968, but the structural similarity is worth flagging."
     }
   ]
 }
